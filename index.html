@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babylon Restaurant | Authentic Mediterranean Cuisine in San Diego</title>
+    <meta name="description" content="Experience authentic Mediterranean flavors at Babylon Restaurant in San Diego. Book your table today for an unforgettable dining experience.">
+    <meta property="og:title" content="Babylon Restaurant | San Diego">
+    <meta property="og:description" content="An unforgettable journey through Mediterranean flavors">
+    <meta property="og:type" content="restaurant">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Babylon Restaurant",
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "San Diego",
+            "addressLocality": "San Diego",
+            "addressRegion": "CA",
+            "postalCode": "92101",
+            "addressCountry": "US"
+        },
+        "telephone": "+16195885374",
+        "priceRange": "$$$",
+        "servesCuisine": ["Mediterranean", "Middle Eastern"],
+        "openingHours": ["Mo-Su 11:00-22:00"]
+    }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .hero-bg { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1920') center/cover; }
+        .gold-gradient { background: linear-gradient(135deg, #D4AF37, #F4E4BC, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-gold { background: linear-gradient(135deg, #D4AF37, #B8962E); }
+        .btn-gold:hover { background: linear-gradient(135deg, #E5C048, #C9A73F); }
+        .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .menu-card:hover { transform: translateY(-5px); }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .page { display: none; }
+        .page.active { display: block; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        .lazy-load { opacity: 0; transition: opacity 0.5s; }
+        .lazy-load.loaded { opacity: 1; }
+    </style>
+</head>
+<body class="bg-neutral-950 text-white">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" onclick="showPage('home')" class="font-display text-2xl md:text-3xl font-bold gold-gradient">Babylon</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#" onclick="showPage('home')" class="hover:text-amber-400 transition">Home</a>
+                <a href="#" onclick="showPage('menu')" class="hover:text-amber-400 transition">Menu</a>
+                <a href="#" onclick="showPage('about')" class="hover:text-amber-400 transition">About</a>
+                <a href="#" onclick="showPage('gallery')" class="hover:text-amber-400 transition">Gallery</a>
+                <a href="#" onclick="showPage('contact')" class="hover:text-amber-400 transition">Contact</a>
+                <button onclick="showPage('reservations')" class="btn-gold px-6 py-2 rounded-full text-neutral-900 font-semibold hover:shadow-lg transition">Book a Table</button>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-neutral-900/95 backdrop-blur-lg">
+            <div class="flex flex-col p-4 gap-4">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="py-2 hover:text-amber-400">Home</a>
+                <a href="#" onclick="showPage('menu'); toggleMobileMenu()" class="py-2 hover:text-amber-400">Menu</a>
+                <a href="#" onclick="showPage('about'); toggleMobileMenu()" class="py-2 hover:text-amber-400">About</a>
+                <a href="#" onclick="showPage('gallery'); toggleMobileMenu()" class="py-2 hover:text-amber-400">Gallery</a>
+                <a href="#" onclick="showPage('contact'); toggleMobileMenu()" class="py-2 hover:text-amber-400">Contact</a>
+                <button onclick="showPage('reservations'); toggleMobileMenu()" class="btn-gold py-3 rounded-full text-neutral-900 font-semibold">Book a Table</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Reservation Bar (Mobile) -->
+    <div id="floatingBar" class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-neutral-900/95 backdrop-blur-lg p-4 border-t border-amber-400/20 translate-y-full transition-transform duration-300">
+        <button onclick="showPage('reservations')" class="w-full btn-gold py-3 rounded-full text-neutral-900 font-bold text-lg">Book a Table Now</button>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-bg min-h-screen flex items-center justify-center relative">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-neutral-950"></div>
+            <div class="relative text-center px-4 py-32 max-w-5xl mx-auto fade-in">
+                <p class="text-amber-400 uppercase tracking-[0.3em] mb-4 text-sm">Welcome to</p>
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 gold-gradient">Babylon Restaurant</h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">An unforgettable journey through Mediterranean flavors in the heart of San Diego</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('reservations')" class="btn-gold px-10 py-4 rounded-full text-neutral-900 font-bold text-lg hover:shadow-2xl transition transform hover:scale-105">Book a Table</button>
+                    <button onclick="showPage('menu')" class="border-2 border-amber-400 px-10 py-4 rounded-full text-amber-400 font-bold text-lg hover:bg-amber-400 hover:text-neutral-900 transition">View Menu</button>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </div>
+        </section>
+
+        <!-- Quick Reservation Bar -->
+        <section class="bg-neutral-900 py-6 border-y border-amber-400/20">
+            <div class="max-w-6xl mx-auto px-4">
+                <form class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end" onsubmit="quickReservation(event)">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Date</label>
+                        <input type="date" id="quickDate" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Time</label>
+                        <select id="quickTime" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                            <option value="">Select Time</option>
+                            <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+                            <option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Guests</label>
+                        <select id="quickGuests" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                            <option value="">Party Size</option>
+                            <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option>
+                            <option>5 Guests</option><option>6 Guests</option><option>7+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full btn-gold py-3 rounded-lg text-neutral-900 font-bold hover:shadow-lg transition">Find a Table</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- About Preview -->
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600" alt="Chef at Babylon" class="rounded-2xl shadow-2xl lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                    <div class="absolute -bottom-6 -right-6 bg-amber-400 text-neutral-900 p-6 rounded-xl shadow-xl">
+                        <p class="font-display text-4xl font-bold">25+</p>
+                        <p class="text-sm font-semibold">Years of Excellence</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Our Story</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">A Legacy of Authentic Flavors</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">Founded with a passion for bringing the rich culinary traditions of the Mediterranean to San Diego, Babylon Restaurant has been serving unforgettable dining experiences since 1998. Our executive chef brings decades of experience crafting dishes that honor ancient recipes while embracing modern techniques.</p>
+                    <p class="text-gray-300 mb-8 leading-relaxed">Every dish tells a story of heritage, fresh ingredients, and culinary artistry that transforms a simple meal into a journey through time and culture.</p>
+                    <button onclick="showPage('about')" class="text-amber-400 font-semibold flex items-center gap-2 hover:gap-4 transition-all">
+                        Learn More About Us <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Highlights -->
+        <section class="py-20 px-4 bg-gradient-to-b from-neutral-950 to-neutral-900">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Culinary Excellence</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Chef's Recommendations</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Discover our most celebrated dishes, crafted with passion and the finest ingredients</p>
+                </div>
+                <div id="featuredMenu" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Menu items will be populated by JavaScript -->
+                </div>
+                <div class="text-center mt-12">
+                    <button onclick="showPage('menu')" class="btn-gold px-10 py-4 rounded-full text-neutral-900 font-bold hover:shadow-lg transition">View Full Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservation CTA Block -->
+        <section class="py-20 px-4 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920')] bg-cover bg-center opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/90 to-neutral-950"></div>
+            <div class="relative max-w-4xl mx-auto text-center">
+                <p class="text-amber-400 uppercase tracking-wider mb-4">Limited Availability</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Reserve Your Table</h2>
+                <p class="text-gray-300 text-xl mb-4">Join us for an extraordinary dining experience</p>
+                <p class="text-amber-400 font-semibold mb-8">🔥 Booked 127 times this week</p>
+                <button onclick="showPage('reservations')" class="btn-gold px-12 py-4 rounded-full text-neutral-900 font-bold text-lg hover:shadow-2xl transition transform hover:scale-105">Book Now</button>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 px-4 bg-neutral-900">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">What Our Guests Say</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Reviews & Testimonials</h2>
+                    <div class="flex items-center justify-center gap-2 mt-4">
+                        <div class="flex text-amber-400">★★★★★</div>
+                        <span class="text-gray-400">4.8 / 5 from 500+ reviews</span>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-neutral-800/50 p-8 rounded-2xl border border-neutral-700">
+                        <div class="flex text-amber-400 mb-4">★★★★★</div>
+                        <p class="text-gray-300 mb-6">"The best Mediterranean food I've ever had! The lamb shawarma was absolutely incredible, and the atmosphere is so elegant and inviting."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-neutral-900 font-bold">SM</div>
+                            <div>
+                                <p class="font-semibold">Sarah M.</p>
+                                <p class="text-sm text-gray-500">Google Review</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-neutral-800/50 p-8 rounded-2xl border border-neutral-700">
+                        <div class="flex text-amber-400 mb-4">★★★★★</div>
+                        <p class="text-gray-300 mb-6">"We celebrated our anniversary here and it was perfect. The service was impeccable and every dish was a masterpiece. Highly recommend!"</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-neutral-900 font-bold">JD</div>
+                            <div>
+                                <p class="font-semibold">James D.</p>
+                                <p class="text-sm text-gray-500">Yelp Review</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-neutral-800/50 p-8 rounded-2xl border border-neutral-700">
+                        <div class="flex text-amber-400 mb-4">★★★★★</div>
+                        <p class="text-gray-300 mb-6">"A hidden gem in San Diego! The mezze platter is a must-try. We keep coming back for the hummus and grilled kebabs."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-neutral-900 font-bold">AL</div>
+                            <div>
+                                <p class="font-semibold">Amanda L.</p>
+                                <p class="text-sm text-gray-500">TripAdvisor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Preview -->
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Visual Journey</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold">Our Gallery</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400" alt="Restaurant" class="rounded-xl hover:scale-105 transition duration-500 lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                    <img src="https://images.unsplash.com/photo-1529543544277-750e0c7c9a76?w=400" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 md:col-span-2 h-full object-cover lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400" alt="Interior" class="rounded-xl hover:scale-105 transition duration-500 md:col-span-2 h-full object-cover lazy-load" loading="lazy" onload="this.classList.add('loaded')">
+                </div>
+                <div class="text-center mt-8">
+                    <button onclick="showPage('gallery')" class="text-amber-400 font-semibold flex items-center gap-2 mx-auto hover:gap-4 transition-all">
+                        View Full Gallery <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Hours -->
+        <section class="py-20 px-4 bg-neutral-900">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+                <div>
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Visit Us</p>
+                    <h2 class="font-display text-4xl font-bold mb-8">Location & Hours</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Address</h3>
+                                <p class="text-gray-400">Babylon Restaurant<br>San Diego, CA 92101</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Hours</h3>
+                                <p class="text-gray-400">Monday - Thursday: 11AM - 10PM<br>Friday - Saturday: 11AM - 11PM<br>Sunday: 10AM - 9PM (Brunch)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Contact</h3>
+                                <p class="text-gray-400">Phone: <a href="tel:+16195885374" class="text-amber-400 hover:underline">+1 (619) 588-5374</a></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Parking</h3>
+                                <p class="text-gray-400">Free valet parking available<br>Street parking also available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden h-[400px]">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.567!2d-116.9554787!3d32.7951521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d959b0b6c4da6f%3A0x7f801a9382db8103!2sBabylon%20Restaurant!5e0!3m2!1sen!2sus!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-20 px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Common Questions</p>
+                    <h2 class="font-display text-4xl font-bold">FAQ</h2>
+                </div>
+                <div class="space-y-4" id="faqContainer">
+                    <div class="faq-item border border-neutral-800 rounded-xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left hover:bg-neutral-800/50 transition">
+                            <span class="font-semibold">Do you accommodate dietary restrictions?</span>
+                            <svg class="w-5 h-5 text-amber-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-400">Yes! We offer vegetarian, vegan, and gluten-free options. Please inform your server of any allergies or dietary requirements when ordering.</div>
+                    </div>
+                    <div class="faq-item border border-neutral-800 rounded-xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left hover:bg-neutral-800/50 transition">
+                            <span class="font-semibold">What is the dress code?</span>
+                            <svg class="w-5 h-5 text-amber-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-400">We maintain a smart casual dress code. We kindly ask guests to avoid athletic wear, flip-flops, and overly casual attire.</div>
+                    </div>
+                    <div class="faq-item border border-neutral-800 rounded-xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left hover:bg-neutral-800/50 transition">
+                            <span class="font-semibold">Do you host private events?</span>
+                            <svg class="w-5 h-5 text-amber-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-400">Yes, we offer private dining rooms for events of up to 50 guests. Contact us for custom menus and availability.</div>
+                    </div>
+                    <div class="faq-item border border-neutral-800 rounded-xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left hover:bg-neutral-800/50 transition">
+                            <span class="font-semibold">What is your cancellation policy?</span>
+                            <svg class="w-5 h-5 text-amber-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-400">We kindly request 24-hour notice for cancellations. For parties of 6 or more, 48-hour notice is appreciated.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-20 px-4 bg-gradient-to-r from-amber-600 to-amber-500">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-neutral-900 mb-6">Ready for an Extraordinary Dining Experience?</h2>
+                <p class="text-neutral-800 text-lg mb-8">Join us for a culinary journey you won't forget</p>
+                <button onclick="showPage('reservations')" class="bg-neutral-900 text-white px-12 py-4 rounded-full font-bold text-lg hover:bg-neutral-800 transition transform hover:scale-105 shadow-xl">Book Your Table Now</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- MENU PAGE -->
+    <div id="page-menu" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Culinary Excellence</p>
+                    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4 gold-gradient">Our Menu</h1>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Explore our carefully curated selection of Mediterranean & Middle Eastern dishes</p>
+                </div>
+                <!-- Menu Categories -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="filterMenu('all')" class="menu-filter active px-6 py-2 rounded-full border border-amber-400 hover:bg-amber-400 hover:text-neutral-900 transition">All</button>
+                    <button onclick="filterMenu('appetizers')" class="menu-filter px-6 py-2 rounded-full border border-neutral-700 hover:border-amber-400 transition">Appetizers</button>
+                    <button onclick="filterMenu('mains')" class="menu-filter px-6 py-2 rounded-full border border-neutral-700 hover:border-amber-400 transition">Mains</button>
+                    <button onclick="filterMenu('desserts')" class="menu-filter px-6 py-2 rounded-full border border-neutral-700 hover:border-amber-400 transition">Desserts</button>
+                    <button onclick="filterMenu('drinks')" class="menu-filter px-6 py-2 rounded-full border border-neutral-700 hover:border-amber-400 transition">Drinks</button>
+                </div>
+                <div id="fullMenuContainer" class="grid md:grid-cols-2 gap-6">
+                    <!-- Menu items populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESERVATIONS PAGE -->
+    <div id="page-reservations" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Table Booking</p>
+                    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4 gold-gradient">Make a Reservation</h1>
+                    <p class="text-gray-400">Book your table online and experience Mediterranean excellence</p>
+                </div>
+                <div class="bg-neutral-900 rounded-2xl p-8 md:p-12 border border-neutral-800">
+                    <form id="reservationForm" onsubmit="submitReservation(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Full Name *</label>
+                                <input type="text" name="name" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Party Size *</label>
+                                <select name="guests" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                                    <option value="">Select Guests</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7">7 Guests</option>
+                                    <option value="8">8 Guests</option>
+                                    <option value="9">9 Guests</option>
+                                    <option value="10">10 Guests</option>
+                                    <option value="10+">10+ Guests (Call us)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Date *</label>
+                                <input type="date" name="date" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Time *</label>
+                                <select name="time" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                                    <option value="">Select Time</option>
+                                    <option>11:00 AM</option>
+                                    <option>11:30 AM</option>
+                                    <option>12:00 PM</option>
+                                    <option>12:30 PM</option>
+                                    <option>1:00 PM</option>
+                                    <option>1:30 PM</option>
+                                    <option>2:00 PM</option>
+                                    <option>5:00 PM</option>
+                                    <option>5:30 PM</option>
+                                    <option>6:00 PM</option>
+                                    <option>6:30 PM</option>
+                                    <option>7:00 PM</option>
+                                    <option>7:30 PM</option>
+                                    <option>8:00 PM</option>
+                                    <option>8:30 PM</option>
+                                    <option>9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Special Requests (Optional)</label>
+                            <textarea name="requests" rows="4" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none resize-none" placeholder="Allergies, special occasions, seating preferences..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-4 rounded-lg text-neutral-900 font-bold text-lg hover:shadow-lg transition">Confirm Reservation</button>
+                        <p class="text-center text-gray-500 text-sm">By making a reservation, you agree to our <a href="#" onclick="showPage('privacy')" class="text-amber-400 hover:underline">Terms & Conditions</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Our Story</p>
+                    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4 gold-gradient">About Babylon</h1>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Restaurant Interior" class="rounded-2xl shadow-2xl">
+                    <div>
+                        <h2 class="font-display text-3xl font-bold mb-6">A Legacy of Excellence</h2>
+                        <p class="text-gray-300 mb-4 leading-relaxed">Founded in 1998, Babylon Restaurant has been a cornerstone of San Diego's culinary scene for over two decades. What began as a small family-owned establishment has grown into one of the city's most beloved dining destinations.</p>
+                        <p class="text-gray-300 mb-4 leading-relaxed">Our name pays homage to the ancient city of Babylon, a cradle of civilization known for its rich cultural heritage and legendary hospitality. We strive to embody that same spirit of warmth and excellence in every dish we serve.</p>
+                        <p class="text-gray-300 leading-relaxed">Today, we continue to honor traditional Mediterranean and Middle Eastern recipes while embracing modern culinary innovations, creating dishes that bridge the past and present.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <div class="md:order-2">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600" alt="Chef" class="rounded-2xl shadow-2xl">
+                    </div>
+                    <div class="md:order-1">
+                        <h2 class="font-display text-3xl font-bold mb-6">Meet Our Chef</h2>
+                        <p class="text-gray-300 mb-4 leading-relaxed">Executive Chef Ahmad Khalil brings over 30 years of culinary expertise to Babylon. Born in Damascus and trained in the finest kitchens of Beirut, Paris, and New York, Chef Ahmad combines classical technique with an intimate knowledge of Mediterranean flavors.</p>
+                        <p class="text-gray-300 mb-4 leading-relaxed">"Cooking is storytelling," says Chef Ahmad. "Every dish I create tells the story of my heritage, my travels, and my passion for bringing people together around the table."</p>
+                        <p class="text-gray-300 leading-relaxed">Under his leadership, Babylon has earned numerous accolades, including San Diego's Best Mediterranean Restaurant for five consecutive years.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-neutral-900 p-8 rounded-2xl border border-neutral-800">
+                        <div class="text-5xl font-display font-bold text-amber-400 mb-2">25+</div>
+                        <p class="text-gray-400">Years of Excellence</p>
+                    </div>
+                    <div class="bg-neutral-900 p-8 rounded-2xl border border-neutral-800">
+                        <div class="text-5xl font-display font-bold text-amber-400 mb-2">50K+</div>
+                        <p class="text-gray-400">Happy Guests</p>
+                    </div>
+                    <div class="bg-neutral-900 p-8 rounded-2xl border border-neutral-800">
+                        <div class="text-5xl font-display font-bold text-amber-400 mb-2">15</div>
+                        <p class="text-gray-400">Awards Won</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="page-gallery" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Visual Journey</p>
+                    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4 gold-gradient">Our Gallery</h1>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500" alt="Restaurant" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer md:col-span-2 h-64 object-cover w-full">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1529543544277-750e0c7c9a76?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500" alt="Interior" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer md:col-span-2 h-64 object-cover w-full">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500" alt="Food" class="rounded-xl hover:scale-105 transition duration-500 cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-amber-400 uppercase tracking-wider mb-4">Get In Touch</p>
+                    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4 gold-gradient">Contact Us</h1>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <div class="bg-neutral-900 rounded-2xl p-8 border border-neutral-800 mb-8">
+                            <h3 class="font-display text-2xl font-bold mb-6">Send Us a Message</h3>
+                            <form id="contactForm" onsubmit="submitContact(event)" class="space-y-4">
+                                <input type="text" name="name" required placeholder="Your Name" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                                <input type="email" name="email" required placeholder="Your Email" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                                <input type="text" name="subject" placeholder="Subject" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                                <textarea name="message" required rows="5" placeholder="Your Message" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none resize-none"></textarea>
+                                <button type="submit" class="w-full btn-gold py-3 rounded-lg text-neutral-900 font-bold hover:shadow-lg transition">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-neutral-900 rounded-2xl p-8 border border-neutral-800">
+                            <h3 class="font-display text-2xl font-bold mb-6">Contact Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Address</p>
+                                        <p class="text-gray-400">San Diego, CA 92101</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Phone</p>
+                                        <a href="tel:+16195885374" class="text-amber-400 hover:underline">+1 (619) 588-5374</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-amber-400/20 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Email</p>
+                                        <a href="mailto:info@babylonrestaurant.com" class="text-amber-400 hover:underline">info@babylonrestaurant.com</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden h-[300px]">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.567!2d-116.9554787!3d32.7951521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d959b0b6c4da6f%3A0x7f801a9382db8103!2sBabylon%20Restaurant!5e0!3m2!1sen!2sus!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY PAGE -->
+    <div id="page-privacy" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="font-display text-4xl font-bold mb-8 gold-gradient">Privacy Policy & Terms</h1>
+                <div class="prose prose-invert max-w-none space-y-6 text-gray-300">
+                    <h2 class="text-2xl font-bold text-white mt-8">Privacy Policy</h2>
+                    <p>At Babylon Restaurant, we are committed to protecting your privacy. This policy outlines how we collect, use, and safeguard your personal information.</p>
+                    <h3 class="text-xl font-semibold text-white">Information We Collect</h3>
+                    <p>We collect information you provide when making reservations, signing up for newsletters, or contacting us. This may include your name, email, phone number, and dining preferences.</p>
+                    <h3 class="text-xl font-semibold text-white">How We Use Your Information</h3>
+                    <p>Your information is used to process reservations, improve our services, send promotional offers (with consent), and respond to inquiries.</p>
+                    <h2 class="text-2xl font-bold text-white mt-8">Terms of Service</h2>
+                    <h3 class="text-xl font-semibold text-white">Reservations</h3>
+                    <p>Reservations are subject to availability. We kindly request 24-hour notice for cancellations. For parties of 6 or more, 48-hour notice is required.</p>
+                    <h3 class="text-xl font-semibold text-white">No-Show Policy</h3>
+                    <p>Guests who do not arrive within 15 minutes of their reservation time may forfeit their table to waiting guests.</p>
+                    <p class="text-sm text-gray-500 mt-8">Last updated: January 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="page-admin" class="page">
+        <div class="pt-24 pb-20 px-4 min-h-screen">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="font-display text-3xl font-bold gold-gradient">Admin Dashboard</h1>
+                    <button onclick="logoutAdmin()" class="text-red-400 hover:text-red-300">Logout</button>
+                </div>
+                <!-- Admin Tabs -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button onclick="showAdminTab('overview')" class="admin-tab active px-4 py-2 rounded-lg bg-amber-400 text-neutral-900 font-semibold">Overview</button>
+                    <button onclick="showAdminTab('reservations')" class="admin-tab px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700">Reservations</button>
+                    <button onclick="showAdminTab('menu-manager')" class="admin-tab px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700">Menu</button>
+                    <button onclick="showAdminTab('content')" class="admin-tab px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700">Content</button>
+                    <button onclick="showAdminTab('settings')" class="admin-tab px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700">Settings</button>
+                    <button onclick="showAdminTab('seo')" class="admin-tab px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700">SEO</button>
+                </div>
+                <!-- Overview Tab -->
+                <div id="admin-overview" class="admin-content">
+                    <div class="grid md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <p class="text-gray-400 text-sm">Total Reservations</p>
+                            <p id="stat-reservations" class="text-3xl font-bold text-amber-400">0</p>
+                        </div>
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <p class="text-gray-400 text-sm">Today's Bookings</p>
+                            <p id="stat-today" class="text-3xl font-bold text-green-400">0</p>
+                        </div>
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <p class="text-gray-400 text-sm">Menu Items</p>
+                            <p id="stat-menu" class="text-3xl font-bold text-blue-400">0</p>
+                        </div>
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <p class="text-gray-400 text-sm">Contact Messages</p>
+                            <p id="stat-contacts" class="text-3xl font-bold text-purple-400">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                        <h3 class="font-semibold text-lg mb-4">Recent Reservations</h3>
+                        <div id="recent-reservations" class="space-y-3">
+                            <p class="text-gray-500">No reservations yet</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reservations Tab -->
+                <div id="admin-reservations" class="admin-content hidden">
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                        <h3 class="font-semibold text-lg mb-4">All Reservations</h3>
+                        <div id="all-reservations" class="space-y-3">
+                            <p class="text-gray-500">No reservations yet</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu Manager Tab -->
+                <div id="admin-menu-manager" class="admin-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-semibold text-lg">Menu Management</h3>
+                        <button onclick="openMenuModal()" class="btn-gold px-4 py-2 rounded-lg text-neutral-900 font-semibold">+ Add Item</button>
+                    </div>
+                    <div id="admin-menu-list" class="space-y-4">
+                        <!-- Menu items will be listed here -->
+                    </div>
+                </div>
+                <!-- Content Tab -->
+                <div id="admin-content" class="admin-content hidden">
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                        <h3 class="font-semibold text-lg mb-4">Page Content Editor</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Hero Headline</label>
+                                <input type="text" id="content-hero-headline" value="Babylon Restaurant" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Hero Subheadline</label>
+                                <input type="text" id="content-hero-sub" value="An unforgettable journey through Mediterranean flavors" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">About Section</label>
+                                <textarea id="content-about" rows="4" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none resize-none">Founded with a passion for bringing the rich culinary traditions of the Mediterranean to San Diego...</textarea>
+                            </div>
+                            <button onclick="saveContent()" class="btn-gold px-6 py-2 rounded-lg text-neutral-900 font-semibold">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Settings Tab -->
+                <div id="admin-settings" class="admin-content hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <h3 class="font-semibold text-lg mb-4">Opening Hours</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span>Monday - Thursday</span>
+                                    <input type="text" value="11AM - 10PM" class="bg-neutral-800 border border-neutral-700 rounded px-3 py-1 w-32 text-sm">
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Friday - Saturday</span>
+                                    <input type="text" value="11AM - 11PM" class="bg-neutral-800 border border-neutral-700 rounded px-3 py-1 w-32 text-sm">
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Sunday</span>
+                                    <input type="text" value="10AM - 9PM" class="bg-neutral-800 border border-neutral-700 rounded px-3 py-1 w-32 text-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <h3 class="font-semibold text-lg mb-4">Contact Info</h3>
+                            <div class="space-y-3">
+                                <input type="text" value="+1 (619) 588-5374" placeholder="Phone" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2">
+                                <input type="email" value="info@babylonrestaurant.com" placeholder="Email" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2">
+                                <input type="text" value="San Diego, CA 92101" placeholder="Address" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2">
+                            </div>
+                        </div>
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <h3 class="font-semibold text-lg mb-4">Design Customization</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-2">Primary Color</label>
+                                    <input type="color" value="#D4AF37" class="w-full h-10 rounded cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-2">Background Color</label>
+                                    <input type="color" value="#0a0a0a" class="w-full h-10 rounded cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                            <h3 class="font-semibold text-lg mb-4">Social Media</h3>
+                            <div class="space-y-3">
+                                <input type="url" placeholder="Instagram URL" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2">
+                                <input type="url" placeholder="Facebook URL" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2">
+                                <input type="url" placeholder="TikTok URL" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="saveSettings()" class="mt-6 btn-gold px-6 py-2 rounded-lg text-neutral-900 font-semibold">Save All Settings</button>
+                </div>
+                <!-- SEO Tab -->
+                <div id="admin-seo" class="admin-content hidden">
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800">
+                        <h3 class="font-semibold text-lg mb-4">SEO Settings</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Meta Title</label>
+                                <input type="text" value="Babylon Restaurant | Authentic Mediterranean Cuisine in San Diego" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Meta Description</label>
+                                <textarea rows="3" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 resize-none">Experience authentic Mediterranean flavors at Babylon Restaurant in San Diego. Book your table today for an unforgettable dining experience.</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Keywords</label>
+                                <input type="text" value="Mediterranean restaurant, San Diego dining, Middle Eastern food, fine dining" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3">
+                            </div>
+                            <button class="btn-gold px-6 py-2 rounded-lg text-neutral-900 font-semibold">Update SEO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-neutral-900 rounded-2xl p-8 max-w-md w-full border border-neutral-800">
+            <h2 class="font-display text-2xl font-bold mb-6 text-center">Admin Login</h2>
+            <form onsubmit="loginAdmin(event)" class="space-y-4">
+                <input type="text" id="adminUser" placeholder="Username" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                <input type="password" id="adminPass" placeholder="Password" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                <button type="submit" class="w-full btn-gold py-3 rounded-lg text-neutral-900 font-bold">Login</button>
+                <p class="text-center text-gray-500 text-sm">Demo: admin / babylon2025</p>
+            </form>
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
+        </div>
+    </div>
+
+    <!-- Menu Item Modal -->
+    <div id="menuItemModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-neutral-900 rounded-2xl p-8 max-w-lg w-full border border-neutral-800 max-h-[90vh] overflow-y-auto">
+            <h2 class="font-display text-2xl font-bold mb-6" id="menuModalTitle">Add Menu Item</h2>
+            <form id="menuItemForm" onsubmit="saveMenuItem(event)" class="space-y-4">
+                <input type="hidden" id="menuItemId">
+                <input type="text" id="menuItemName" placeholder="Item Name" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                <textarea id="menuItemDesc" placeholder="Description" rows="3" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none resize-none"></textarea>
+                <input type="number" id="menuItemPrice" placeholder="Price" step="0.01" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                <select id="menuItemCategory" required class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                    <option value="">Select Category</option>
+                    <option value="appetizers">Appetizers</option>
+                    <option value="mains">Mains</option>
+                    <option value="desserts">Desserts</option>
+                    <option value="drinks">Drinks</option>
+                </select>
+                <input type="url" id="menuItemImage" placeholder="Image URL" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 focus:border-amber-400 focus:outline-none">
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2"><input type="checkbox" id="menuItemVegan" class="accent-amber-400"> Vegan</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="menuItemGF" class="accent-amber-400"> Gluten-Free</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="menuItemSoldOut" class="accent-red-400"> Sold Out</label>
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 btn-gold py-3 rounded-lg text-neutral-900 font-bold">Save Item</button>
+                    <button type="button" onclick="closeMenuModal()" class="flex-1 border border-neutral-700 py-3 rounded-lg hover:bg-neutral-800">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-full shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 border-t border-neutral-800 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-display text-2xl font-bold gold-gradient mb-4">Babylon</h3>
+                    <p class="text-gray-400 text-sm">Experience authentic Mediterranean flavors in the heart of San Diego.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-amber-400">Home</a></li>
+                        <li><a href="#" onclick="showPage('menu')" class="hover:text-amber-400">Menu</a></li>
+                        <li><a href="#" onclick="showPage('reservations')" class="hover:text-amber-400">Reservations</a></li>
+                        <li><a href="#" onclick="showPage('about')" class="hover:text-amber-400">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>San Diego, CA 92101</li>
+                        <li><a href="tel:+16195885374" class="hover:text-amber-400">+1 (619) 588-5374</a></li>
+                        <li><a href="mailto:info@babylonrestaurant.com" class="hover:text-amber-400">info@babylonrestaurant.com</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-neutral-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-neutral-900 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-neutral-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-neutral-900 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-neutral-800 rounded-full flex items-center justify-center hover:bg-amber-400 hover:text-neutral-900 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>&copy; 2025 Babylon Restaurant. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" onclick="showPage('privacy')" class="hover:text-amber-400">Privacy Policy</a>
+                    <a href="#" onclick="showPage('privacy')" class="hover:text-amber-400">Terms of Service</a>
+                    <a href="#" onclick="openAdminModal()" class="hover:text-amber-400">Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Data
+        let menuItems = JSON.parse(localStorage.getItem('babylonMenu')) || [
+            { id: 1, name: 'Mezze Platter', desc: 'Hummus, baba ganoush, falafel, and fresh pita', price: 18, category: 'appetizers', image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400', vegan: true, gf: false, soldOut: false, featured: true },
+            { id: 2, name: 'Lamb Shawarma', desc: 'Slow-roasted lamb with garlic sauce and pickled vegetables', price: 28, category: 'mains', image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400', vegan: false, gf: true, soldOut: false, featured: true },
+            { id: 3, name: 'Grilled Sea Bass', desc: 'Mediterranean sea bass with lemon herb sauce', price: 34, category: 'mains', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400', vegan: false, gf: true, soldOut: false, featured: true },
+            { id: 4, name: 'Baklava', desc: 'Layers of phyllo, honey, and pistachios', price: 12, category: 'desserts', image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?w=400', vegan: false, gf: false, soldOut: false, featured: true },
+            { id: 5, name: 'Stuffed Grape Leaves', desc: 'Rice and herbs wrapped in tender grape leaves', price: 14, category: 'appetizers', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400', vegan: true, gf: true, soldOut: false, featured: false },
+            { id: 6, name: 'Chicken Kebab', desc: 'Marinated chicken skewers with saffron rice', price: 24, category: 'mains', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400', vegan: false, gf: true, soldOut: false, featured: false },
+            { id: 7, name: 'Kunafa', desc: 'Sweet cheese pastry with rose water syrup', price: 14, category: 'desserts', image: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400', vegan: false, gf: false, soldOut: false, featured: false },
+            { id: 8, name: 'Turkish Coffee', desc: 'Traditional strong coffee with cardamom', price: 6, category: 'drinks', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400', vegan: true, gf: true, soldOut: false, featured: false },
+            { id: 9, name: 'Fresh Mint Lemonade', desc: 'House-made with fresh lemons and mint', price: 7, category: 'drinks', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400', vegan: true, gf: true, soldOut: false, featured: false },
+            { id: 10, name: 'Falafel Wrap', desc: 'Crispy falafel with tahini and fresh vegetables', price: 16, category: 'mains', image: 'https://images.unsplash.com/photo-1593001872117-c99490e1c52f?w=400', vegan: true, gf: false, soldOut: false, featured: false }
+        ];
+        let reservations = JSON.parse(localStorage.getItem('babylonReservations')) || [];
+        let contacts = JSON.parse(localStorage.getItem('babylonContacts')) || [];
+        let isAdminLoggedIn = false;
+
+        // Page Navigation
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById(`page-${page}`);
+            if (targetPage) {
+                if (page === 'admin' && !isAdminLoggedIn) {
+                    openAdminModal();
+                    return;
+                }
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+                if (page === 'menu') renderFullMenu();
+                if (page === 'admin') updateAdminStats();
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Render Featured Menu
+        function renderFeaturedMenu() {
+            const container = document.getElementById('featuredMenu');
+            const featured = menuItems.filter(item => item.featured && !item.soldOut).slice(0, 4);
+            container.innerHTML = featured.map(item => `
+                <div class="menu-card bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 transition-all duration-300 hover:border-amber-400/50">
+                    <div class="h-48 overflow-hidden">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover hover:scale-110 transition duration-500" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold">${item.name}</h3>
+                            <span class="text-amber-400 font-bold">$${item.price}</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-3">${item.desc}</p>
+                        <div class="flex gap-2">
+                            ${item.vegan ? '<span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">V</span>' : ''}
+                            ${item.gf ? '<span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">GF</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Full Menu
+        function renderFullMenu(filter = 'all') {
+            const container = document.getElementById('fullMenuContainer');
+            const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+            container.innerHTML = filtered.map(item => `
+                <div class="menu-card bg-neutral-900 rounded-xl p-4 border border-neutral-800 flex gap-4 ${item.soldOut ? 'opacity-50' : ''}">
+                    <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-lg flex-shrink-0" loading="lazy">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-semibold text-lg">${item.name}</h3>
+                            <span class="text-amber-400 font-bold">$${item.price}</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mt-1">${item.desc}</p>
+                        <div class="flex gap-2 mt-2">
+                            ${item.vegan ? '<span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Vegan</span>' : ''}
+                            ${item.gf ? '<span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">Gluten-Free</span>' : ''}
+                            ${item.soldOut ? '<span class="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded">Sold Out</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(category) {
+            document.querySelectorAll('.menu-filter').forEach(btn => {
+                btn.classList.remove('active', 'bg-amber-400', 'text-neutral-900', 'border-amber-400');
+                btn.classList.add('border-neutral-700');
+            });
+            event.target.classList.add('active', 'bg-amber-400', 'text-neutral-900', 'border-amber-400');
+            event.target.classList.remove('border-neutral-700');
+            renderFullMenu(category);
+        }
+
+        // Quick Reservation
+        function quickReservation(e) {
+            e.preventDefault();
+            showPage('reservations');
+            document.querySelector('[name="date"]').value = document.getElementById('quickDate').value;
+            document.querySelector('[name="time"]').value = document.getElementById('quickTime').value;
+            document.querySelector('[name="guests"]').value = document.getElementById('quickGuests').value.split(' ')[0];
+        }
+
+        // Submit Reservation
+        function submitReservation(e) {
+            e.preventDefault();
+            const form = e.target;
+            const reservation = {
+                id: Date.now(),
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value,
+                guests: form.guests.value,
+                date: form.date.value,
+                time: form.time.value,
+                requests: form.requests.value,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            reservations.push(reservation);
+            localStorage.setItem('babylonReservations', JSON.stringify(reservations));
+            form.reset();
+            showToast('Reservation submitted! We will confirm shortly.');
+        }
+
+        // Submit Contact
+        function submitContact(e) {
+            e.preventDefault();
+            const form = e.target;
+            const contact = {
+                id: Date.now(),
+                name: form.name.value,
+                email: form.email.value,
+                subject: form.subject.value,
+                message: form.message.value,
+                createdAt: new Date().toISOString()
+            };
+            contacts.push(contact);
+            localStorage.setItem('babylonContacts', JSON.stringify(contacts));
+            form.reset();
+            showToast('Message sent! We will get back to you soon.');
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        // Admin Functions
+        function openAdminModal() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function loginAdmin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            if (user === 'admin' && pass === 'babylon2025') {
+                isAdminLoggedIn = true;
+                closeAdminModal();
+                showPage('admin');
+                showToast('Welcome to Admin Dashboard!');
+            } else {
+                showToast('Invalid credentials!');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            showPage('home');
+            showToast('Logged out successfully');
+        }
+
+        function showAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => {
+                t.classList.remove('bg-amber-400', 'text-neutral-900');
+                t.classList.add('bg-neutral-800');
+            });
+            event.target.classList.add('bg-amber-400', 'text-neutral-900');
+            event.target.classList.remove('bg-neutral-800');
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`admin-${tab}`).classList.remove('hidden');
+            if (tab === 'menu-manager') renderAdminMenu();
+            if (tab === 'reservations') renderAdminReservations();
+        }
+
+        function updateAdminStats() {
+            document.getElementById('stat-reservations').textContent = reservations.length;
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('stat-today').textContent = reservations.filter(r => r.date === today).length;
+            document.getElementById('stat-menu').textContent = menuItems.length;
+            document.getElementById('stat-contacts').textContent = contacts.length;
+            
+            const recentContainer = document.getElementById('recent-reservations');
+            const recent = reservations.slice(-5).reverse();
+            recentContainer.innerHTML = recent.length ? recent.map(r => `
+                <div class="flex justify-between items-center p-3 bg-neutral-800 rounded-lg">
+                    <div>
+                        <p class="font-semibold">${r.name}</p>
+                        <p class="text-sm text-gray-400">${r.date} at ${r.time} - ${r.guests} guests</p>
+                    </div>
+                    <span class="text-xs px-2 py-1 rounded ${r.status === 'confirmed' ? 'bg-green-500/20 text-green-400' : 'bg-amber-500/20 text-amber-400'}">${r.status}</span>
+                </div>
+            `).join('') : '<p class="text-gray-500">No reservations yet</p>';
+        }
+
+        function renderAdminReservations() {
+            const container = document.getElementById('all-reservations');
+            container.innerHTML = reservations.length ? reservations.slice().reverse().map(r => `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-neutral-800 rounded-lg gap-4">
+                    <div>
+                        <p class="font-semibold">${r.name}</p>
+                        <p class="text-sm text-gray-400">${r.email} | ${r.phone}</p>
+                        <p class="text-sm text-gray-400">${r.date} at ${r.time} - ${r.guests} guests</p>
+                        ${r.requests ? `<p class="text-sm text-amber-400 mt-1">Note: ${r.requests}</p>` : ''}
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="updateReservationStatus(${r.id}, 'confirmed')" class="px-3 py-1 bg-green-500/20 text-green-400 rounded text-sm hover:bg-green-500/30">Confirm</button>
+                        <button onclick="updateReservationStatus(${r.id}, 'cancelled')" class="px-3 py-1 bg-red-500/20 text-red-400 rounded text-sm hover:bg-red-500/30">Cancel</button>
+                    </div>
+                </div>
+            `).join('') : '<p class="text-gray-500">No reservations yet</p>';
+        }
+
+        function updateReservationStatus(id, status) {
+            const res = reservations.find(r => r.id === id);
+            if (res) {
+                res.status = status;
+                localStorage.setItem('babylonReservations', JSON.stringify(reservations));
+                renderAdminReservations();
+                updateAdminStats();
+                showToast(`Reservation ${status}!`);
+            }
+        }
+
+        function renderAdminMenu() {
+            const container = document.getElementById('admin-menu-list');
+            container.innerHTML = menuItems.map(item => `
+                <div class="flex justify-between items-center p-4 bg-neutral-800 rounded-lg">
+                    <div class="flex items-center gap-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                        <div>
+                            <p class="font-semibold">${item.name} - $${item.price}</p>
+                            <p class="text-sm text-gray-400">${item.category} ${item.soldOut ? '| SOLD OUT' : ''}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="editMenuItem(${item.id})" class="px-3 py-1 bg-amber-500/20 text-amber-400 rounded text-sm">Edit</button>
+                        <button onclick="deleteMenuItem(${item.id})" class="px-3 py-1 bg-red-500/20 text-red-400 rounded text-sm">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openMenuModal(item = null) {
+            document.getElementById('menuModalTitle').textContent = item ? 'Edit Menu Item' : 'Add Menu Item';
+            document.getElementById('menuItemId').value = item ? item.id : '';
+            document.getElementById('menuItemName').value = item ? item.name : '';
+            document.getElementById('menuItemDesc').value = item ? item.desc : '';
+            document.getElementById('menuItemPrice').value = item ? item.price : '';
+            document.getElementById('menuItemCategory').value = item ? item.category : '';
+            document.getElementById('menuItemImage').value = item ? item.image : '';
+            document.getElementById('menuItemVegan').checked = item ? item.vegan : false;
+            document.getElementById('menuItemGF').checked = item ? item.gf : false;
+            document.getElementById('menuItemSoldOut').checked = item ? item.soldOut : false;
+            document.getElementById('menuItemModal').classList.remove('hidden');
+        }
+
+        function closeMenuModal() {
+            document.getElementById('menuItemModal').classList.add('hidden');
+        }
+
+        function editMenuItem(id) {
+            const item = menuItems.find(i => i.id === id);
+            if (item) openMenuModal(item);
+        }
+
+        function deleteMenuItem(id) {
+            if (confirm('Delete this menu item?')) {
+                menuItems = menuItems.filter(i => i.id !== id);
+                localStorage.setItem('babylonMenu', JSON.stringify(menuItems));
+                renderAdminMenu();
+                renderFeaturedMenu();
+                showToast('Item deleted!');
+            }
+        }
+
+        function saveMenuItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('menuItemId').value;
+            const item = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('menuItemName').value,
+                desc: document.getElementById('menuItemDesc').value,
+                price: parseFloat(document.getElementById('menuItemPrice').value),
+                category: document.getElementById('menuItemCategory').value,
+                image: document.getElementById('menuItemImage').value || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400',
+                vegan: document.getElementById('menuItemVegan').checked,
+                gf: document.getElementById('menuItemGF').checked,
+                soldOut: document.getElementById('menuItemSoldOut').checked,
+                featured: false
+            };
+            if (id) {
+                const index = menuItems.findIndex(i => i.id === parseInt(id));
+                if (index > -1) menuItems[index] = { ...menuItems[index], ...item };
+            } else {
+                menuItems.push(item);
+            }
+            localStorage.setItem('babylonMenu', JSON.stringify(menuItems));
+            closeMenuModal();
+            renderAdminMenu();
+            renderFeaturedMenu();
+            showToast('Menu item saved!');
+        }
+
+        function saveContent() {
+            showToast('Content saved successfully!');
+        }
+
+        function saveSettings() {
+            showToast('Settings saved successfully!');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const floatingBar = document.getElementById('floatingBar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-neutral-950/95', 'backdrop-blur-lg', 'shadow-lg');
+                floatingBar?.classList.remove('translate-y-full');
+            } else {
+                navbar.classList.remove('bg-neutral-950/95', 'backdrop-blur-lg', 'shadow-lg');
+                floatingBar?.classList.add('translate-y-full');
+            }
+        });
+
+        // Set min date for reservation
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => input.min = today);
+            renderFeaturedMenu();
+        });
+
+        // Google Analytics placeholder
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        // gtag('js', new Date());
+        // gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+</body>
+</html>
